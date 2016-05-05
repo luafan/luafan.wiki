@@ -8,7 +8,7 @@
 
 # Samples
 ## Hello World
-`
+```
 local fan = require "fan"
 
 local function main(time)
@@ -24,4 +24,4 @@ main_co2 = coroutine.create(main)
 print(coroutine.resume(main_co2, 3))
 
 fan.loop()
-`
+```
