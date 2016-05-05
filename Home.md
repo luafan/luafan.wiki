@@ -199,6 +199,38 @@ request to send data, when output buffer is available, onsendready will be calle
 fan.httpd
 =========
 
+### `serv,port = httpd.bind(arg:table)`
+create a simple http server.
+
+---------
+keys in the `arg`:
+
+* `host: string?`
+
+http service listening host, default "0.0.0.0"
+
+* `port: integer?`
+
+http service listening port, leave empty for random port that available.
+
+* `onService`
+
+on request callback, arg1 => [http_request](#http_request), arg2 => [http_response](#http_response)
+
+
+* `cert`
+
+ssl support, only available with libevent2.1.5+
+
+* `key`
+
+ssl support, only available with libevent2.1.5+
+
+
+
+
+
+
 fan.http
 ========
 
@@ -254,6 +286,9 @@ get the income message host.
 get the income message port.
 
 ---------
+
+
+
 Samples
 =======
 
