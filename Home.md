@@ -164,7 +164,7 @@ keys in the `arg`:
 
 * `onread: function?`
 
-	callback on receive data. arg1 => data:string, arg2 => [UDP_FromInfo](#UDP_FROM_INFO)
+	callback on receive data. arg1 => data:string, arg2 => [UDP_FromInfo](#udp_from_info)
 
 * `onsendready: function?`
 
@@ -287,7 +287,55 @@ get the income message port.
 
 ---------
 
+HTTP_REQUEST
+============
 
+properties:
+### `path:string`
+
+### `query:string`
+
+### `method:string`
+
+### `params:table`
+
+### `body:string`
+income body.
+
+### `headers:table`
+format as `{singlekey = "value", multikey = {"value1", "value2"}}`
+
+### `remoteip:string`
+
+### `remoteport:integer`
+
+
+---------
+
+apis:
+### `available():integer`
+return available input stream length to read.
+
+### `read()`
+read data buf from input stream, return nil if no data.
+
+
+HTTP_RESPONSE
+=============
+---------
+
+apis:
+### `addheader(k:string, v:string)`
+add one response header.
+
+### `reply(status_code:integer, msg:string, bodydata:string?)`
+response to client.
+
+### `reply_start(status_code:integer, msg:string)`
+
+### `reply_chunk(data:string)`
+
+### `reply_end()`
 
 Samples
 =======
