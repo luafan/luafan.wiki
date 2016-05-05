@@ -1,10 +1,21 @@
 # Modules
-* [[fan]]
-* [[fan.tcpd]]
-* [[fan.udpd]]
-* [[fan.httpd]]
-* [[fan.http]]
-* [[fan.mariadb]]
+## fan
+* fan.loop(startup:function?)<br/>
+start the event loop, can pass startup function or nothing.
+* fan.loopbreak()<br/>
+break the event loop, make sure call this api after all the daemon service(tcpd.bind, udpd.bind, httpd.bind) has been garbage collected.
+* fan.sleep(sec:number)<br/>
+sleep for any seconds, e.g. 0.1 or 10
+* fan.data2hex(data:string)<br/>
+convert binary data to hex string.
+* fan.hex2data(data:string)<br/>
+convert hex string to binary data.
+
+## [[fan.tcpd]]
+## [[fan.udpd]]
+## [[fan.httpd]]
+## [[fan.http]]
+## [[fan.mariadb]]
 
 # Samples
 ## Hello World
