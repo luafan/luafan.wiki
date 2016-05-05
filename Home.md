@@ -128,7 +128,7 @@ keys in the `arg`:
 
 * `onaccept: function`
 	
-	new client connection callback, arg1 => [accept_connection](#AcceptConnection)
+	new client connection callback, arg1 => [accept_connection](#acceptconnection)
 
 * `ssl: boolean?`
 
