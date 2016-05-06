@@ -623,6 +623,7 @@ p1 = fifo.connect{
         print("onread", #(buf), buf)
     end
 }
+fan.loop()
 ```
 `shell# echo test > fan.fifo`
 
