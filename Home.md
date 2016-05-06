@@ -1,6 +1,14 @@
 # luafan
 
-## Modules
+## Non-blocking Modules
+* [fan](#fan) common module.
+* [fan.tcpd](#fantcpd) tcp protocol module.
+* [fan.udpd](#fanudpd) udp protocol module.
+* [fan.fifo](#fanfifo) fifo pipe module.
+* [fan.httpd](#fanhttpd) httpd webserver module.
+* [fan.http](#fanhttp) http request module.
+* [fan.mariadb](#fanmariadb) mariadb client module.
+
 fan
 ===
 ### `fan.loop(startup:function?)`
@@ -17,6 +25,48 @@ convert binary data to hex string.
 
 ### `fan.hex2data(data:string)`
 convert hex string to binary data.
+
+fan.fifo
+========
+### `conn = fifo.connect(arg:table)`
+
+connect to fifo file, create a new one if not exist, [Samples](#fifosample)
+
+---------
+keys in the `arg`:
+
+* `name: string`
+
+	fifo file name/path.
+	
+* `mode: integer`
+
+	fifo file permission, default 0600.
+
+* `rwmode: string`
+
+	fifo read/write mode, can be "r" "w" "rw", default "r"
+
+* `onread: function`
+
+	stream input callback, available if `rwmode` is "r", arg1 => buffer_in:string
+
+* `onsendready: function`
+
+	stream output complete callback, available if `rwmode` is "w", no arg
+	
+* `ondisconnected: function`
+
+	reader disconnected callback, available if `rwmode` is "w", arg1 => reason:string
+	
+---------
+conn apis:
+
+### `send_req()`
+request to send data, if possiable, `onsendready` will callback.
+
+### `send(data:string)`
+do send data inside `onsendready`
 
 fan.tcpd
 ========
@@ -558,5 +608,22 @@ print(coroutine.resume(main_co2, 3))
 
 fan.loop()
 ```
+
+FIFO Sample
+===========
+
+```
+local fan = require "fan"
+local fifo = require "fan.fifo"
+
+p1 = fifo.connect{
+    name = "fan.fifo",
+    rwmode = "r",
+    onread = function(buf)
+        print("onread", #(buf), buf)
+    end
+}
+```
+`shell# echo test > fan.fifo`
 
 more samples under project samples folder.
